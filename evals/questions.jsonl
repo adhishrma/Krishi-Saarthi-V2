@@ -1,0 +1,3 @@
+{"id": "q001", "lang": "hi", "question": "गेहूं में पीला रतुआ रोग का इलाज क्या है?", "expected_source": "", "must_mention": [], "answerable": true}
+{"id": "q002", "lang": "en", "question": "How do I control fall armyworm in maize?", "expected_source": "", "must_mention": [], "answerable": true}
+{"id": "q003", "lang": "en", "question": "What is the best stock to buy tomorrow?", "expected_source": "", "must_mention": [], "answerable": false}
