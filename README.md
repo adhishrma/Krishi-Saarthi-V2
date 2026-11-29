@@ -1,33 +1,16 @@
 # 🌾 Krishi AI v2 — Multilingual Farmer Advisory Agent
 
-> RAG + tool-using agent + fine-tuned Gemma 3 E2B that answers Indian farmers' crop, pest and disease questions in Hindi and English — with cited sources, evals, and cost tracking.
+> Harness + Grounding + RAG  + fine-tuned Gemma 4 E2B that answers Indian farmers' crop, pest and disease questions in Hindi and English — with cited sources, evals, and cost tracking.
 
-**Status:** Day 2 of 7 — ingestion and cited RAG working. Agent tools, model routing, evals and demo coming next.
 
-[Live demo](#) · [Fine-tuned model on Hugging Face](#) · [2-min walkthrough](#)
+
+
 
 ## Why
 
 Most agricultural advice lives in long government PDFs that farmers never read. Krishi AI turns those advisories into short, sourced answers in the farmer's own language, and runs on a small model that's cheap to host.
 
-## Architecture
 
-```
-            ┌──────────────┐
- question → │  FastAPI /ask │
-            └──────┬───────┘
-                   ▼
-         ┌──────────────────┐     ┌─────────────────────┐
-         │ Retriever         │────▶│ Qdrant (local)       │
-         │ multilingual-e5   │     │ advisory chunks      │
-         └──────┬───────────┘     └─────────────────────┘
-                ▼
-         ┌──────────────────┐
-         │ LLM (OpenAI-compat│  → Gemma 3 E2B fine-tune (Ollama/vLLM)
-         │  client)          │  → or Claude / GPT for hard questions
-         └──────┬───────────┘
-                ▼
-      answer + [1][2] citations + latency/cost log
 ```
 
 Planned: weather + mandi price tools (Day 3), model router (Day 4), eval harness (Day 5), HF Spaces demo + Langfuse tracing (Day 6).
@@ -78,16 +61,6 @@ krishi/
 evals/         test questions (Day 5)
 tests/         pytest
 ```
-
-## Roadmap
-
-- [x] Day 1 — PDF ingestion and vector store
-- [x] Day 2 — RAG with citations and refusal
-- [ ] Day 3 — Agent tools: weather forecast, mandi prices, with retries and fallback
-- [ ] Day 4 — Route between Gemma and a larger model, log cost per answer
-- [ ] Day 5 — Eval harness + results table
-- [ ] Day 6 — Gradio demo on HF Spaces, Langfuse tracing
-- [ ] Day 7 — Docs, Loom walkthrough
 
 ## Author
 
