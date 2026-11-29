@@ -1,4 +1,4 @@
-# 🌾 Krishi AI v2 — Multilingual Farmer Advisory Agent
+# 🌾 Krishi Saarthi v2 — Multilingual Farmer Advisory Agent
 
 > Custom Finetuned Opensource Gemma 4 model which answers Indian farmers' crop, pest and disease questions in Regional languages,Hindi and English works offline without internet. 
 
